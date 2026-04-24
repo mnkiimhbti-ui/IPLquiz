@@ -1,0 +1,262 @@
+:root {
+    --bg-dark: #1A1210; /* Dark earth/terracotta */
+    --ancient-gold: #D4AF37;
+    --neon-blue: #00E5FF;
+    --neon-green: #00FF41; /* Turf green */
+    --stone-grey: #2C2421;
+    --font-ancient: 'Cinzel', serif;
+    --font-modern: 'Orbitron', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: #FFF;
+    font-family: var(--font-modern);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Texture & Neon Grid */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(rgba(26, 18, 16, 0.9), rgba(26, 18, 16, 0.9)),
+        url('https://www.transparenttextures.com/patterns/aged-paper.png');
+    z-index: -2;
+}
+
+.background-overlay::after {
+    content: '';
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 20px,
+        rgba(0, 255, 65, 0.05) 20px,
+        rgba(0, 255, 65, 0.05) 21px
+    );
+    perspective: 1000px;
+    transform: rotateX(60deg);
+    z-index: -1;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Typography */
+.ancient-title {
+    font-family: var(--font-ancient);
+    color: var(--ancient-gold);
+    font-size: 3.5rem;
+    text-shadow: 2px 2px 4px #000, 0 0 20px rgba(212, 175, 55, 0.4);
+    text-align: center;
+    letter-spacing: 4px;
+    margin-bottom: 0.5rem;
+}
+
+.neon-subtitle {
+    color: var(--neon-blue);
+    font-size: 1.2rem;
+    text-align: center;
+    letter-spacing: 6px;
+    text-shadow: 0 0 10px var(--neon-blue);
+    margin-bottom: 3rem;
+}
+
+/* Main Menu Grid */
+.quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.quiz-card {
+    background: var(--stone-grey);
+    border: 2px solid var(--ancient-gold);
+    border-radius: 8px;
+    padding: 2rem;
+    text-decoration: none;
+    color: #FFF;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+    position: relative;
+    overflow: hidden;
+}
+
+.quiz-card::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    border: 2px solid var(--neon-green);
+    border-radius: 8px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.quiz-card:hover::before {
+    opacity: 1;
+    box-shadow: 0 0 15px var(--neon-green), inset 0 0 15px var(--neon-green);
+}
+
+.quiz-card h3 {
+    font-family: var(--font-ancient);
+    color: var(--ancient-gold);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.quiz-card p {
+    font-size: 0.9rem;
+    color: #CCC;
+}
+
+/* Quiz Interface */
+.back-btn {
+    color: var(--neon-blue);
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin-bottom: 2rem;
+    transition: text-shadow 0.3s ease;
+}
+
+.back-btn:hover {
+    text-shadow: 0 0 8px var(--neon-blue);
+}
+
+.quiz-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.hud {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin: 2rem 0;
+}
+
+.hud-box {
+    background: rgba(0,0,0,0.6);
+    border: 1px solid var(--neon-blue);
+    padding: 1rem 2rem;
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+}
+
+.hud-box span {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.hud-box h2 {
+    color: var(--neon-blue);
+    font-size: 2rem;
+}
+
+.input-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+#guess-input {
+    background: rgba(0,0,0,0.5);
+    border: none;
+    border-bottom: 3px solid var(--neon-green);
+    color: #FFF;
+    font-family: var(--font-modern);
+    font-size: 1.2rem;
+    padding: 1rem;
+    width: 300px;
+    outline: none;
+    text-align: center;
+    transition: box-shadow 0.3s ease;
+}
+
+#guess-input:focus {
+    box-shadow: 0 10px 10px -10px var(--neon-green);
+}
+
+.neon-btn {
+    background: transparent;
+    border: 2px solid var(--ancient-gold);
+    color: var(--ancient-gold);
+    font-family: var(--font-modern);
+    padding: 1rem 2rem;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.neon-btn:hover {
+    background: var(--ancient-gold);
+    color: var(--bg-dark);
+    box-shadow: 0 0 15px var(--ancient-gold);
+}
+
+/* Sporcle-style Table */
+.ancient-table-wrapper {
+    background: var(--stone-grey);
+    border: 2px solid var(--ancient-gold);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
+}
+
+.quiz-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.quiz-table th {
+    font-family: var(--font-ancient);
+    color: var(--ancient-gold);
+    padding: 1rem;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+    text-align: left;
+}
+
+.quiz-table td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.hint-cell {
+    color: #AAA;
+    width: 30%;
+}
+
+.answer-cell {
+    font-weight: bold;
+    color: var(--bg-dark); /* Hidden text initially */
+    background: rgba(255,255,255,0.05);
+    transition: all 0.3s ease;
+}
+
+.answer-cell.revealed {
+    color: var(--neon-green);
+    background: transparent;
+    text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+}
